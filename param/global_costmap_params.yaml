@@ -1,0 +1,10 @@
+global_costmap:
+  global_frame: map #map frame
+  robot_base_frame: base_footprint #robot frame
+  
+
+  update_frequency: 1.0 
+  publish_frequency: 1.0 
+  transform_tolerance: 0.5 #wait for timeout of tf msg
+
+  static_map: true # use a static map to initialize the cost map.

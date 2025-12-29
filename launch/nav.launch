@@ -1,0 +1,19 @@
+<launch>
+    
+    <param name="robot_description" command="$(find xacro)/xacro $(find mynav)/urdf/my_base_camera_laser.urdf.xacro" />
+    
+    <include file="$(find gazebo_ros)/launch/empty_world.launch">
+        <arg name="world_name" value="$(find mynav)/worlds/box_house.world" />
+    </include>
+    
+    <node pkg="gazebo_ros" type="spawn_model" name="model" args="-urdf -model mycar -param robot_description"  />
+
+    <node pkg="rviz" type="rviz" name="rviz" args="-d $(find mynav)/config/rviz.rviz"/>
+
+    
+    <node name="joint_state_publisher" pkg="joint_state_publisher" type="joint_state_publisher" />
+    <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher" />
+    <include file="$(find mynav)/launch/slam.launch" />
+    
+    <include file="$(find mynav)/launch/path.launch" />
+</launch>

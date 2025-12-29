@@ -1,0 +1,13 @@
+local_costmap:
+  global_frame: odom #odometry
+  robot_base_frame: base_footprint #robot frame
+
+  update_frequency: 5.0 
+  publish_frequency: 5.0 
+  transform_tolerance: 0.5 #tf publish timeout
+
+  static_map: false  #not use static map to improve proformance
+  rolling_window: true #dynamic window, false by default
+  width: 2 # unit m
+  height: 2 # unit m
+  resolution: 0.05 # unit m, same as static map

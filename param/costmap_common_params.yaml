@@ -1,0 +1,19 @@
+#robot geometry parameter. For cylinder robots, use robot_radius. For others, use footprint.
+robot_radius: 0.12 
+# footprint: [[-0.12, -0.12], [-0.12, 0.12], [0.12, 0.12], [0.12, -0.12]] 
+
+obstacle_range: 3.0 # used for obstacle detection. e.g., if the value is 3.0, when there is a obstacle within 3 m, a cost map will be used. 
+raytrace_range: 3.5 # used for deleting obstacle. e.g., if the value is 3.5, obstacles beyound 3.5 m will be deleted.
+
+
+#inflation radius. It expend the cost zone beyound the collision zone, and help robot avoid obstacles.
+inflation_radius: 0.2
+#cost scaling factor, if its value is higher, the cost value will be lower.
+cost_scaling_factor: 3.0
+
+#map type
+map_type: costmap
+#sensor for navigation
+observation_sources: scan
+#config the sensor frame and data. Can be used to add or delete obstacles in the cost map. e.g., you can use laser scanner to add obstacle in the cost map, and use depth camera for navigation and delete obstacle.
+scan: {sensor_frame: laser, data_type: LaserScan, topic: scan, marking: true, clearing: true}
